@@ -1,23 +1,39 @@
+import Backdrop from './components/Backdrop'
+import { useState } from 'react'
+import { ArrowUp } from 'lucide-react'
 import Navbar from './components/Navbar'
 import HeroSection from './components/HeroSection'
 import AboutSection from './components/AboutSection'
 import SkillsSection from './components/SkillsSection'
-import ProjectsSection from './components/ProjectsSection'
+import ProjectsSection, { Details } from './components/ProjectsSection'
 import ContactSection from './components/ContactSection'
-import Footer from './components/Footer'
+import type { Project } from './lib/content'
 
-function App() {
+export default function App() {
+  const [selected, setSelected] = useState<Project | null>(null)
   return (
-    <div className="bg-gray-950 text-white">
+    <>
+      <a href="#projects" className="skip">
+        Skip to work
+      </a>
+      <Backdrop />
       <Navbar />
-      <HeroSection />
-      <AboutSection />
-      <SkillsSection />
-      <ProjectsSection />
-      <ContactSection />
-      <Footer />
-    </div>
+      <main className="wrap">
+        <HeroSection />
+        <ProjectsSection show={setSelected} />
+        <SkillsSection show={setSelected} />
+        <AboutSection />
+        <ContactSection />
+      </main>
+      <footer className="wrap row">
+        <small>© {new Date().getFullYear()} Rainiel Jevson Bernales</small>
+        <a href="#home">
+          Back to top <ArrowUp />
+        </a>
+      </footer>
+      {selected && (
+        <Details project={selected} close={() => setSelected(null)} />
+      )}
+    </>
   )
 }
-
-export default App
