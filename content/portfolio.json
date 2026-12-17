@@ -1,0 +1,171 @@
+{
+  "projects": [
+    {
+      "id": "lpmas",
+      "title": "LPMAS",
+      "summary": "Light Pollution Monitoring and Alert System for flower greenhouses. Track light levels, isolate unusual readings and notify growers by SMS or email.",
+      "tags": [
+        "Next.js",
+        "TypeScript",
+        "ESP32",
+        "Supabase"
+      ],
+      "status": "In progress",
+      "updated": "2026-10-26",
+      "source": "",
+      "live": "",
+      "image": "/lpmas.webp",
+      "video": "/lpmas.mp4",
+      "featured": true,
+      "role": "Full-stack developer on a team project. I worked on monitoring charts, responsive dashboards and alert delivery.",
+      "problem": "A flower greenhouse needs both scheduled light and uninterrupted darkness. A light left on at night can go unnoticed between manual checks.",
+      "decision": "I separated sensor connectivity from light status and kept chart readings within a single monitoring window. Growers can filter by sensor to see where a change began.",
+      "result": "Managers can review a light incident, retry an SMS and check whether later readings returned to the target range. The dashboard image uses simulated readings.",
+      "next": "The latest changes refine illumination thresholds and the manager\u2019s SMS controls."
+    },
+    {
+      "id": "PondWise",
+      "title": "PondWise",
+      "summary": "A local pond notebook for tracking fish stock, feed, water checks and daily tasks.",
+      "tags": [
+        "JavaScript",
+        "HTML",
+        "CSS",
+        "Node.js"
+      ],
+      "status": "Released",
+      "updated": "2026-11-27",
+      "source": "https://github.com/RjayBernales/PondWise",
+      "live": "https://rjaybernales.github.io/PondWise/",
+      "image": "/pond.webp",
+      "video": "/pondwise.mp4",
+      "featured": false,
+      "role": "",
+      "problem": "",
+      "decision": "The notebook saves records in the browser and supports manual backups. A separate Node.js service powers the optional helper.",
+      "result": "",
+      "next": ""
+    },
+    {
+      "id": "FieldFix",
+      "title": "FieldFix",
+      "summary": "A troubleshooting assistant for technicians who maintain environmental monitoring stations.",
+      "tags": [
+        "Python"
+      ],
+      "status": "In progress",
+      "updated": "2026-11-05",
+      "source": "https://github.com/RjayBernales/FieldFix",
+      "live": "",
+      "image": "",
+      "video": "/fieldfix.mp4",
+      "featured": false,
+      "role": "",
+      "problem": "",
+      "decision": "",
+      "result": "",
+      "next": "The workflow traces missing readings and checks for fresh data after a repair."
+    },
+    {
+      "id": "RJs-Profile",
+      "title": "RJ\u2019s Portfolio",
+      "summary": "A personal site with a local SQLite editor and a static publishing workflow.",
+      "tags": [
+        "React",
+        "TypeScript",
+        "SQLite",
+        "Node.js",
+        "CSS",
+        "Remotion",
+        "Git"
+      ],
+      "status": "Released",
+      "updated": "2026-12-17",
+      "source": "https://github.com/RjayBernales/RJs-Profile",
+      "live": "",
+      "image": "",
+      "video": "/portfolio.mp4",
+      "featured": false,
+      "role": "",
+      "problem": "",
+      "decision": "",
+      "result": "",
+      "next": ""
+    },
+    {
+      "id": "TechBazaar-PH",
+      "title": "Tech Bazaar PH",
+      "summary": "An e-commerce prototype with a responsive storefront and a PHP backend.",
+      "tags": [
+        "PHP",
+        "SQL",
+        "JavaScript",
+        "Bootstrap"
+      ],
+      "status": "Released",
+      "updated": "2025-06-02",
+      "source": "https://github.com/RjayBernales/TechBazaar-PH",
+      "live": "https://rjaybernales.github.io/TechBazaar-PH/",
+      "image": "",
+      "video": "/techbazaar.mp4",
+      "featured": false,
+      "role": "",
+      "problem": "",
+      "decision": "",
+      "result": "",
+      "next": ""
+    }
+  ],
+  "skills": [
+    {
+      "id": "0",
+      "category": "Interfaces",
+      "names": [
+        "React",
+        "Next.js",
+        "TypeScript",
+        "JavaScript",
+        "HTML",
+        "CSS",
+        "Bootstrap"
+      ]
+    },
+    {
+      "id": "1",
+      "category": "Backend and data",
+      "names": [
+        "Node.js",
+        "PHP",
+        "Python",
+        "SQL",
+        "SQLite",
+        "Supabase"
+      ]
+    },
+    {
+      "id": "2",
+      "category": "Devices and tools",
+      "names": [
+        "ESP32",
+        "Git",
+        "Remotion",
+        "Jupyter"
+      ]
+    }
+  ],
+  "achievements": [
+    {
+      "id": "aideas",
+      "title": "A.I.Deas For Impact 2025",
+      "detail": "Regional champion \u00b7 Region 10",
+      "url": ""
+    },
+    {
+      "id": "dean",
+      "title": "Dean\u2019s Lister",
+      "detail": "Northern Bukidnon State College",
+      "url": ""
+    }
+  ],
+  "certifications": []
+}

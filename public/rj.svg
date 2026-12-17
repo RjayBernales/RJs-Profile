@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 94 70" fill="none">
+  <title>RJ Bernales</title>
+  <defs>
+    <linearGradient id="fire" x2=".9" y2="1"><stop stop-color="#ffe196"/><stop offset=".52" stop-color="#ffae70"/><stop offset="1" stop-color="#ff7764"/></linearGradient>
+  </defs>
+  <g transform="translate(12 3) skewX(-12)">
+    <path fill="#fff4e4" fill-rule="evenodd" d="M1 4H32C57 4 57 36 39 42L52 59H35L17 34H31C41 34 43 16 31 16H1ZM1 22H14V59H1Z"/>
+    <path fill="url(#fire)" d="M52 4H83V16H76V43Q76 61 57 61L48 49H55Q63 49 63 41V16H58Z"/>
+  </g>
+</svg>

@@ -1,13 +1,17 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 
-// https://vite.dev/config/
-
 export default defineConfig({
   plugins: [react()],
   server: {
-    headers: {
-      'Content-Security-Policy': "img-src * data: blob: 'unsafe-inline'",
+    fs: {
+      deny: [
+        '.env',
+        '.env.*',
+        '*.{crt,pem,sqlite,sqlite3,db}',
+        '**/.git/**',
+        '**/.private/**',
+      ],
     },
   },
 })
