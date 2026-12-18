@@ -1,6 +1,13 @@
+import cvUrl from '../assets/CV.pdf'
 import { useEffect, useState, useSyncExternalStore } from 'react'
 import { email, github, facebook } from '../lib/content'
-import { ArrowDownRight, ArrowUpRight, MapPin, Mail } from 'lucide-react'
+import {
+  ArrowDownRight,
+  ArrowUpRight,
+  MapPin,
+  Mail,
+  Download,
+} from 'lucide-react'
 import photo from '../assets/Profile.jpg'
 
 const specialties = [
@@ -67,6 +74,9 @@ function ProfileLinks() {
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
           <path d="M23.5 12a11.5 11.5 0 1 0-13.3 11.36v-8.04H7.28V12h2.92V9.47c0-2.89 1.72-4.49 4.35-4.49 1.26 0 2.58.23 2.58.23v2.83h-1.45c-1.43 0-1.88.88-1.88 1.79V12H17l-.51 3.32H13.8v8.04A11.5 11.5 0 0 0 23.5 12Z" />
         </svg>
+      </a>
+      <a className="cv-download" href={cvUrl} download="RJ-Bernales-CV.pdf">
+        <Download aria-hidden="true" /> Download CV
       </a>
     </div>
   )
