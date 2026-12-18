@@ -1,167 +1,428 @@
-import { Composition, Sequence, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
-import { AudioTrack, Browser, Callout, Chips, DUR, EndCard, Eyebrow, Fade, FilmShell, FPS, Notice, Phone, Rise, clamp } from "./common";
+import {
+  AbsoluteFill,
+  Audio,
+  Composition,
+  Sequence,
+  staticFile,
+  useCurrentFrame,
+} from "remotion";
+import {
+  Film,
+  Head,
+  Kicker,
+  Lift,
+  Note,
+  Phone,
+  Picture,
+  ease,
+  pos,
+} from "./Film";
 
-const A = "#3ec6a7", A2 = "#9be15d", BG = "#06201f";
+const navy = "#073446",
+  teal = "#057366",
+  mint = "#9cf3c9",
+  gold = "#ffcd74",
+  paper = "#f4fbef";
 
-function PondArt() {
+// A wave travels from the shoulder to the tail while the head stays steady.
+function Fish({
+  x,
+  y,
+  angle,
+  size,
+  phase,
+}: {
+  x: number;
+  y: number;
+  angle: number;
+  size: number;
+  phase: number;
+}) {
+  const t = useCurrentFrame() * 0.16 + phase;
+  const bend = Math.sin(t) * 23,
+    tail = Math.sin(t - 0.95) * 46;
+  return (
+    <g transform={`translate(${x} ${y}) rotate(${angle}) scale(${size})`}>
+      <path
+        d={`M-108 ${bend - 10} Q-150 ${tail - 15} -187 ${tail - 55} Q-202 ${tail} -187 ${tail + 55} Q-148 ${tail + 14} -108 ${bend + 10}Z`}
+        fill="#ffae53"
+      />
+      {[-1, 1].map((side) => (
+        <path
+          key={side}
+          d="M35 29Q10 94 -58 88L-9 26Z"
+          transform={
+            "scale(1 " + side + ") rotate(" + (6 * Math.sin(t) + 3) + ")"
+          }
+          fill="#fda350"
+        />
+      ))}
+      <path
+        d={`M143 0C123 -62 20 -77 -68 ${bend * 0.42 - 28} Q-99 ${bend - 13} -127 ${bend - 10} L-127 ${bend + 10}Q-99 ${bend + 13} -68 ${bend * 0.42 + 28}C20 77 123 62 143 0Z`}
+        fill="url(#scales)"
+      />
+      <path
+        d={`M63 0 Q-10 0 -120 ${bend}`}
+        stroke="#cd7629"
+        strokeWidth="7"
+        fill="none"
+        opacity=".6"
+      />
+      {[-1, 1].map((side) => (
+        <g key={side}>
+          <circle cx="100" cy={side * 26} r="9" fill="#52362b" />
+          <circle cx="103" cy={side * 25} r="3" fill="white" />
+        </g>
+      ))}
+    </g>
+  );
+}
+function Pond({ closing = false }: { closing?: boolean }) {
   const f = useCurrentFrame();
   return (
-    <svg viewBox="0 0 900 620" style={{ position: "absolute", right: 40, top: 210, width: 900, opacity: 0.95 }}>
-      {[0, 1, 2, 3].map((i) => (
-        <path key={i} d={`M0 ${330 + i * 62} Q 150 ${300 + i * 62 + 16 * Math.sin(f / 22 + i)} 300 ${330 + i * 62} T 600 ${330 + i * 62} T 900 ${330 + i * 62}`}
-          fill="none" stroke={i % 2 ? A : A2} strokeWidth={5} opacity={0.5 - i * 0.07} />
-      ))}
-      {[{ y: 385, s: 0.5, d: 0 }, { y: 445, s: 0.34, d: 90 }, { y: 405, s: 0.42, d: 180 }].map((fish, i) => {
-        const x = 110 + ((f * fish.s + fish.d) % 700);
-        return (
-          <g key={i} transform={`translate(${x} ${fish.y + 9 * Math.sin(f / 14 + i * 2)})`}>
-            <ellipse rx={34} ry={15} fill={i === 1 ? "#ffb35c" : A2} />
-            <path d="M-32 0 L-54 -14 L-54 14 Z" fill={i === 1 ? "#ffb35c" : A2} />
-            <circle cx={17} cy={-4} r={3.6} fill="#063" />
-          </g>
-        );
-      })}
-      {Array.from({ length: 9 }, (_, i) => (
-        <circle key={i} cx={140 + i * 82} cy={300 - ((f * 0.7 + i * 37) % 130)} r={4 + (i % 3)} fill="#bff3e4" opacity={0.7} />
-      ))}
-    </svg>
-  );
-}
-
-function Hook() {
-  return (
-    <Fade dur={4 * FPS} style={{ background: `linear-gradient(180deg, #0a2e2a, ${BG})` }}>
-      <PondArt />
-      <div style={{ position: "absolute", left: 105, top: 0, bottom: 0, display: "flex", flexDirection: "column", justifyContent: "center" }}>
-        <Eyebrow color={A}>Your daily pond notebook</Eyebrow>
-        <Rise>
-          <div style={{ fontSize: 116, fontWeight: 700, lineHeight: 1.03, letterSpacing: -3, marginTop: 28 }}>
-            A little care.<br /><span style={{ color: A }}>A healthier pond.</span>
-          </div>
-        </Rise>
-        <Rise delay={14}><div style={{ fontSize: 35, color: "#d9f2e8", marginTop: 30 }}>Fish, feeding and daily pond work — together.</div></Rise>
-      </div>
-    </Fade>
-  );
-}
-
-function Brand() {
-  const f = useCurrentFrame();
-  return (
-    <Fade dur={3 * FPS} style={{ background: BG, alignItems: "center", justifyContent: "center", textAlign: "center" }}>
-      {[0, 1, 2].map((i) => (
-        <div key={i} style={{ position: "absolute", width: 240 + i * 130, height: 240 + i * 130, borderRadius: 999, border: `2px solid ${A}`, opacity: 0.35 - i * 0.09, scale: String(1 + 0.05 * Math.sin(f / 16 + i)) }} />
-      ))}
-      <Rise><div style={{ fontSize: 126, fontWeight: 800, letterSpacing: -3 }}>Pond<span style={{ color: A }}>Wise</span></div></Rise>
-      <Rise delay={10}><div style={{ fontSize: 35, color: "#dcf3e9", marginTop: 16 }}>Your daily pond notebook</div></Rise>
-    </Fade>
-  );
-}
-
-function Desktop() {
-  return (
-    <Fade dur={5 * FPS} style={{ background: `radial-gradient(ellipse at 72% 40%, ${A}22, ${BG} 68%)`, padding: "60px 86px" }}>
-      <Rise><div style={{ fontSize: 57, fontWeight: 700 }}>Today at Tilapia pond.</div></Rise>
-      <div style={{ marginTop: 32 }}><Browser src="promo/pondwise-desktop.png" height={610} /></div>
-      <Callout x={1180} y={585} tx={1230} ty={430} title="NEEDS ATTENTION" body="Observe fish appetite" color={A} delay={26} />
-      <Callout x={760} y={470} tx={300} ty={330} title="WATER CHECK" body="Latest pH 7.2 · 28 °C" color={A2} delay={52} />
-    </Fade>
-  );
-}
-
-function DayLog() {
-  const f = useCurrentFrame();
-  const { fps } = useVideoConfig();
-  const rows = [
-    ["Feed today", "3.20 kg given this morning", A],
-    ["Water observation", "pH 7.2 · Temperature 28 °C", A2],
-    ["Work due", "Observe fish appetite — 1 task", "#ffb35c"],
-  ] as const;
-  return (
-    <Fade dur={5 * FPS} style={{ background: `linear-gradient(180deg, ${BG}, #041413)`, padding: "74px 100px" }}>
-      <Eyebrow color={A}>One day, fully logged</Eyebrow>
-      <div style={{ fontSize: 64, fontWeight: 700, marginTop: 24 }}>Nothing slips through.</div>
-      <div style={{ marginTop: 46, display: "flex", flexDirection: "column", gap: 24, width: 1060 }}>
-        {rows.map(([title, body, color], i) => {
-          const doneAt = (0.7 + i * 0.85) * fps;
-          const done = f > doneAt;
+    <AbsoluteFill
+      style={{
+        background:
+          "radial-gradient(circle at 78% 48%,#107a74,#054458 44%,#052939 80%)",
+      }}
+    >
+      <svg width="1920" height="1080">
+        <defs>
+          <linearGradient id="scales" x2="0" y2="1">
+            <stop stopColor="#ed9541" />
+            <stop offset=".5" stopColor="#ffe191" />
+            <stop offset="1" stopColor="#f5a44a" />
+          </linearGradient>
+        </defs>
+        {[0, 1, 2, 3, 4].map((i) => {
+          const p = ((f + 38 * i) % 190) / 190;
           return (
-            <div key={title} style={{ display: "flex", gap: 26, alignItems: "center", padding: "31px 36px", borderRadius: 24, background: "#ffffff10", border: "1px solid #ffffff22",
-              opacity: interpolate(f, [i * 14, i * 14 + 16], [0, 1], clamp), translate: `0 ${interpolate(f, [i * 14, i * 14 + 18], [38, 0], clamp)}px` }}>
-              <span style={{ width: 52, height: 52, borderRadius: 99, border: `3px solid ${color}`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 31, color, fontWeight: 800 }}>{done ? "✓" : ""}</span>
-              <div><div style={{ fontSize: 39, fontWeight: 700, textDecoration: done ? "line-through" : "none", opacity: done ? 0.65 : 1 }}>{title}</div>
-              <div style={{ fontSize: 29, color: "#cfeee2", marginTop: 5 }}>{body}</div></div>
-            </div>
+            <circle
+              key={i}
+              cx="1410"
+              cy="540"
+              r={55 + 620 * p}
+              stroke="#9dffdc"
+              strokeWidth="3"
+              fill="none"
+              opacity={0.43 * (1 - p)}
+            />
           );
         })}
+        {[
+          [1690, 70, 190],
+          [1860, 318, 135],
+          [1060, 1047, 161],
+          [1230, 930, 89],
+          [1875, 980, 215],
+          [935, 52, 85],
+        ].map(([x, y, r], i) => (
+          <g
+            key={x}
+            transform={`translate(${x} ${y + 8 * Math.sin(f * 0.04 + i)}) rotate(${i * 71 + f * 0.055}) scale(${r / 100})`}
+          >
+            <path
+              d="M0 0L90 -43A100 100 0 1 0 100 0Z"
+              fill={i % 2 ? "#44b797" : "#209078"}
+            />
+            {[1, 2, 3, 4, 5, 6].map((j) => (
+              <path
+                key={j}
+                d="M0 0H86"
+                stroke="#bafaaa"
+                opacity=".29"
+                strokeWidth="2"
+                transform={"rotate(" + j * 48 + ")"}
+              />
+            ))}
+          </g>
+        ))}
+        {[0, 1, 2].map((i) => {
+          const t = f * 0.009 + i * 2.094 + (closing ? 1.5 : 0),
+            r = [289, 215, 307][i];
+          return (
+            <Fish
+              key={i}
+              x={1410 + r * Math.cos(t)}
+              y={540 + r * Math.sin(t)}
+              angle={90 + (t * 180) / Math.PI}
+              size={[1.05, 0.7, 0.9][i]}
+              phase={i * 2}
+            />
+          );
+        })}
+      </svg>
+      <div style={pos(115, 286)}>
+        <Kicker color={mint}>
+          {closing
+            ? "Your daily pond notebook"
+            : "PondWise   /   Morning rounds"}
+        </Kicker>
+        <Head style={{ fontSize: closing ? 164 : 120, marginTop: 42 }}>
+          {closing ? (
+            "PondWise"
+          ) : (
+            <>
+              Did we feed
+              <br />
+              the <span style={{ color: gold }}>tilapia?</span>
+            </>
+          )}
+        </Head>
+        <Note style={{ marginTop: 38, fontSize: 47 }}>
+          {closing
+            ? "Start your first pond log."
+            : "Check the log before the next feeding."}
+        </Note>
       </div>
-      <div style={{ position: "absolute", right: 110, top: 300, textAlign: "center" }}>
-        <div style={{ fontSize: 128, fontWeight: 800, color: A }}>{(6.4 + 0.8 * interpolate(f, [20, 100], [0, 1], clamp)).toFixed(1)}</div>
-        <div style={{ fontSize: 29, color: "#cfeee2" }}>latest water pH, in range</div>
-      </div>
-    </Fade>
+    </AbsoluteFill>
   );
 }
-
-function PhoneScene() {
+function Overview() {
   const f = useCurrentFrame();
-  const { fps } = useVideoConfig();
   return (
-    <Fade dur={5 * FPS} style={{ background: `radial-gradient(ellipse at 78% 55%, ${A}26, ${BG} 66%)` }}>
-      <div style={{ position: "absolute", left: 100, top: 0, bottom: 0, width: 780, display: "flex", flexDirection: "column", justifyContent: "center" }}>
-        <Eyebrow color={A}>Cross-platform</Eyebrow>
-        <div style={{ fontSize: 90, fontWeight: 700, lineHeight: 1.05, marginTop: 26 }}>Your pond,<br /><span style={{ color: A }}>in your pocket.</span></div>
-        <div style={{ marginTop: 36 }}><Chips color={A} /></div>
-        <div style={{ marginTop: 44, display: "flex", flexDirection: "column", gap: 16 }}>
-          {["What's happening at your pond?", "Feeding is on track. Water looks stable today."].map((m, i) => (
-            <div key={m} style={{ alignSelf: i ? "flex-start" : "flex-end", maxWidth: 520, padding: "19px 24px", borderRadius: 22, fontSize: 27, lineHeight: 1.3,
-              background: i ? "#ffffff14" : A, color: i ? "#eef" : "#06231d", fontWeight: i ? 400 : 650,
-              opacity: interpolate(f, [(0.7 + i * 0.8) * fps, (1.1 + i * 0.8) * fps], [0, 1], clamp) }}>{m}</div>
-          ))}
-        </div>
-        <div style={{ marginTop: 30 }}><Notice title="PondWise Helper" body="Ask anything about your pond." color={A} delay={66} /></div>
-      </div>
-      <div style={{ position: "absolute", right: 150, top: 110 }}><Phone img="promo/pondwise-mobile.png" /></div>
-    </Fade>
+    <AbsoluteFill
+      style={{ background: paper, color: navy, padding: "74px 120px" }}
+    >
+      <Kicker color={teal}>PondWise / Demo workspace</Kicker>
+      <Head style={{ fontSize: 89, marginTop: 24 }}>
+        Today at <span style={{ color: teal }}>Tilapia pond.</span>
+      </Head>
+      <Lift
+        delay={7}
+        style={{
+          ...pos(116, 294),
+          width: 1688,
+          height: 716,
+          borderRadius: 28,
+          overflow: "hidden",
+          boxShadow: "0 20px 48px #05343229",
+        }}
+      >
+        <Picture
+          file="pondwise-desktop.png"
+          style={{
+            width: "100%",
+            transformOrigin: "19% 29%",
+            scale: String(1 + 0.85 * ease(f, 47, 138)),
+          }}
+        />
+      </Lift>
+    </AbsoluteFill>
   );
 }
-
-function Features() {
+function Feed() {
+  const f = useCurrentFrame(),
+    p = ease(f, 12, 99);
   return (
-    <Fade dur={4 * FPS} style={{ background: BG, padding: "70px 88px" }}>
-      <Eyebrow color={A}>The whole pond, kept</Eyebrow>
-      <div style={{ display: "flex", gap: 42, marginTop: 42 }}>
-        <div style={{ flex: 1, display: "flex", flexDirection: "column", gap: 22 }}>
-          {[["Fish stock", "Know what's in every pond"], ["Feed & tools", "Log feed, estimate the day"], ["Money", "Keep cash records beside the work"]].map(([t, b], i) => (
-            <Rise key={t} delay={i * 15}>
-              <div style={{ padding: "29px 34px", borderRadius: 23, background: "#ffffff0f", border: "1px solid #ffffff22" }}>
-                <div style={{ fontSize: 38, fontWeight: 700 }}><span style={{ color: A, marginRight: 15 }}>{String(i + 1).padStart(2, "0")}</span>{t}</div>
-                <div style={{ fontSize: 28, color: "#cfeee2", marginTop: 7 }}>{b}</div>
-              </div>
-            </Rise>
-          ))}
+    <AbsoluteFill style={{ background: "#ffefcc", color: navy }}>
+      <div style={pos(126, 204)}>
+        <Kicker color={teal}>Morning feeding</Kicker>
+        <Head style={{ marginTop: 44 }}>Feed logged.</Head>
+        <div
+          style={{
+            fontSize: 189,
+            letterSpacing: -10,
+            color: teal,
+            fontVariantNumeric: "tabular-nums",
+            marginTop: 38,
+          }}
+        >
+          {(3.2 * p).toFixed(2)}{" "}
+          <span style={{ fontSize: 97, letterSpacing: -4 }}>kg</span>
         </div>
-        <div style={{ width: 740 }}><Browser src="promo/pondwise-desktop.png" height={430} /></div>
+        <Note delay={70}>See how much went into the pond.</Note>
       </div>
-    </Fade>
+      <svg width="1920" height="1080">
+        <defs>
+          <clipPath id="hopper">
+            <path d="M1096 263H1744L1664 811H1176Z" />
+          </clipPath>
+        </defs>
+        <ellipse cx="1420" cy="871" rx="334" ry="33" fill="#bb86432e" />
+        <path d="M1096 263H1744L1664 811H1176Z" fill="#fffaf1" />
+        <g clipPath="url(#hopper)">
+          {Array.from({ length: 132 }, (_, i) => {
+            const row = Math.floor(i / 12),
+              x = 1111 + (i % 12) * 55 + (row % 2) * 26,
+              y = 792 - row * 39;
+            return (
+              <ellipse
+                key={i}
+                cx={x}
+                cy={
+                  y -
+                  (1 -
+                    ease(
+                      f,
+                      6 + row * 6 + ((i * 11) % 14),
+                      23 + row * 6 + ((i * 11) % 14),
+                    )) *
+                    950
+                }
+                rx="27"
+                ry="22"
+                fill={["#9d4924", "#cc7733", "#f49a43", "#c46021"][i % 4]}
+              />
+            );
+          })}
+        </g>
+        <path
+          d="M1096 263H1744L1664 811H1176Z"
+          stroke={navy}
+          strokeWidth="14"
+          strokeLinejoin="round"
+          fill="none"
+        />
+        <rect x="1061" y="223" width="718" height="64" rx="24" fill={teal} />
+        <rect x="1287" y="406" width="266" height="196" rx="35" fill={navy} />
+        <path
+          d="M1340 503Q1404 418 1480 503Q1404 588 1340 503L1317 540V466Z"
+          fill={mint}
+        />
+        <circle cx="1444" cy="497" r="7" fill={navy} />
+      </svg>
+    </AbsoluteFill>
   );
 }
-
+function Water() {
+  const f = useCurrentFrame();
+  return (
+    <AbsoluteFill style={{ background: "#e1f8ff", color: navy }}>
+      <svg width="1920" height="1080" style={pos(0, 0)}>
+        {[0, 1, 2].map((i) => {
+          const y = 679 + i * 67 + 26 * Math.sin(f * 0.047 + i);
+          return (
+            <path
+              key={i}
+              d={`M0 ${y}q230 -97 480 0t480 0t480 0t480 0V1080H0Z`}
+              fill={["#97e2db", "#3ebdb4", "#087477"][i]}
+            />
+          );
+        })}
+        {Array.from({ length: 14 }, (_, i) => (
+          <circle
+            key={i}
+            cx={(i * 343) % 1900}
+            cy={1090 - ((i * 133 + f * 1.65) % 260)}
+            r={6 + (i % 4) * 5}
+            stroke="#ffffff66"
+            strokeWidth="3"
+            fill="none"
+          />
+        ))}
+      </svg>
+      <div style={pos(123, 122)}>
+        <Kicker color={teal}>Water check / Demo readings</Kicker>
+        <Head style={{ marginTop: 35 }}>Record what you measure.</Head>
+      </div>
+      {["Water pH", "Temperature"].map((s, i) => (
+        <Lift
+          key={s}
+          delay={18 + i * 25}
+          style={{
+            ...pos(143 + i * 895, 387),
+            fontSize: 47,
+            letterSpacing: -1,
+          }}
+        >
+          {s}
+          <div style={{ fontSize: 154, color: teal, letterSpacing: -7 }}>
+            {i ? "28 °C" : "7.2"}
+          </div>
+        </Lift>
+      ))}
+      <Note
+        delay={59}
+        style={{ ...pos(125, 896), color: "white", fontSize: 50 }}
+      >
+        Look back at past checks in the pond history.
+      </Note>
+    </AbsoluteFill>
+  );
+}
+function Task() {
+  const f = useCurrentFrame(),
+    done = f >= 89;
+  return (
+    <AbsoluteFill style={{ background: navy }}>
+      <Lift style={pos(265, 88)}>
+        <Phone file="pondwise-mobile.png" />
+      </Lift>
+      <div style={pos(845, 222)}>
+        <Kicker color={mint}>Daily tasks</Kicker>
+        <Head style={{ marginTop: 38, fontSize: 104 }}>One last check.</Head>
+        <Lift
+          delay={19}
+          style={{
+            marginTop: 72,
+            background: done ? mint : paper,
+            color: navy,
+            width: 852,
+            borderRadius: 34,
+            padding: "42px 45px",
+            fontSize: 52,
+            letterSpacing: -2,
+            display: "flex",
+            alignItems: "center",
+            gap: 32,
+          }}
+        >
+          <div
+            style={{
+              border: "5px solid " + teal,
+              borderRadius: 17,
+              width: 64,
+              height: 64,
+              textAlign: "center",
+              color: teal,
+            }}
+          >
+            {done ? "✓" : ""}
+          </div>
+          Observe fish appetite
+        </Lift>
+        <Note delay={48} style={{ marginTop: 59 }}>
+          Your records stay in this browser.
+        </Note>
+      </div>
+      <Sequence from={89}>
+        <Audio src={staticFile("audio/sfx-ding.wav")} volume={0.2} />
+      </Sequence>
+    </AbsoluteFill>
+  );
+}
 export function PondWiseFilm() {
   return (
-    <FilmShell bg={BG}>
-      <Sequence durationInFrames={4 * FPS}><Hook /></Sequence>
-      <Sequence from={4 * FPS} durationInFrames={3 * FPS}><Brand /></Sequence>
-      <Sequence from={7 * FPS} durationInFrames={5 * FPS}><Desktop /></Sequence>
-      <Sequence from={12 * FPS} durationInFrames={5 * FPS}><DayLog /></Sequence>
-      <Sequence from={17 * FPS} durationInFrames={5 * FPS}><PhoneScene /></Sequence>
-      <Sequence from={22 * FPS} durationInFrames={4 * FPS}><Features /></Sequence>
-      <Sequence from={26 * FPS} durationInFrames={4 * FPS}><EndCard brand="PondWise" tagline="One pond. One day at a time." color={A} color2={A2} bg={BG} /></Sequence>
-      <AudioTrack music="audio/music2-pondwise.wav" cuts={[4 * FPS, 7 * FPS, 12 * FPS, 17 * FPS, 22 * FPS, 26 * FPS]} />
-    </FilmShell>
+    <Film score="W" color={mint} background={navy}>
+      <Sequence name="Morning rounds" durationInFrames={120}>
+        <Pond />
+      </Sequence>
+      <Sequence name="Open the pond notebook" from={120} durationInFrames={180}>
+        <Overview />
+      </Sequence>
+      <Sequence name="Morning feeding" from={300} durationInFrames={180}>
+        <Feed />
+      </Sequence>
+      <Sequence name="Measure the water" from={480} durationInFrames={150}>
+        <Water />
+      </Sequence>
+      <Sequence name="Finish the inspection" from={630} durationInFrames={150}>
+        <Task />
+      </Sequence>
+      <Sequence name="Start a pond log" from={780} durationInFrames={120}>
+        <Pond closing />
+      </Sequence>
+    </Film>
   );
 }
-
 export const PondWiseComposition = () => (
-  <Composition id="PondWise" component={PondWiseFilm} durationInFrames={DUR} fps={FPS} width={1920} height={1080} />
+  <Composition
+    id="PondWise"
+    component={PondWiseFilm}
+    durationInFrames={900}
+    fps={30}
+    width={1920}
+    height={1080}
+  />
 );

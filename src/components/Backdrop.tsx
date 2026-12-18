@@ -9,6 +9,7 @@ export default function Backdrop() {
     const el = canvas.current!
     const ctx = el.getContext('2d')
     if (!ctx) return
+    const midnight = document.documentElement.dataset.palette === 'midnight'
     let frame = 0,
       last = -100,
       width = 0,
@@ -20,11 +21,11 @@ export default function Backdrop() {
       const t = reduced ? 0 : now / 1000
       ctx.clearRect(0, 0, width, height)
       const gradient = ctx.createLinearGradient(0, 0, width, 0)
-      gradient.addColorStop(0, '#7762f6')
-      gradient.addColorStop(0.26, '#8fb5ff')
-      gradient.addColorStop(0.52, '#bc83ff')
-      gradient.addColorStop(0.75, '#ff7c56')
-      gradient.addColorStop(1, '#ffcb70')
+      gradient.addColorStop(0, midnight ? '#4386ac' : '#7762f6')
+      gradient.addColorStop(0.26, midnight ? '#60b3cf' : '#8fb5ff')
+      gradient.addColorStop(0.52, midnight ? '#46c3bd' : '#bc83ff')
+      gradient.addColorStop(0.75, midnight ? '#64bfbe' : '#ff7c56')
+      gradient.addColorStop(1, midnight ? '#ffd09b' : '#ffcb70')
       ctx.strokeStyle = gradient
       for (let i = 0; i < 26; i++) {
         const k = i / 25
@@ -41,10 +42,10 @@ export default function Backdrop() {
         )
         ctx.lineWidth = i % 8 === 0 ? 1.25 : 0.75
         ctx.globalAlpha =
-          0.055 + 0.095 * (0.5 + 0.5 * Math.sin(i * 0.8 + t * 0.6))
+          0.065 + 0.105 * (0.5 + 0.5 * Math.sin(i * 0.8 + t * 0.6))
         ctx.stroke()
       }
-      for (let i = 1; i <= 68; i++) {
+      for (let i = 1; i <= 83; i++) {
         const x =
           (((i * 137.55) % 100) / 100) * width + Math.sin(i + t * 0.25) * 18
         const y =

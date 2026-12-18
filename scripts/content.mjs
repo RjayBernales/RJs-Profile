@@ -41,7 +41,7 @@ function validate(data) {
           throw Error('Invalid local media ' + item[key])
       if (
         group === 'projects' &&
-        (!['Released', 'Archived', 'In progress'].includes(item.status) ||
+        (!['Released', 'Archived', 'In progress', 'Submitted'].includes(item.status) ||
           !Number.isFinite(Date.parse(item.updated)))
       )
         throw Error('Invalid project status or date')

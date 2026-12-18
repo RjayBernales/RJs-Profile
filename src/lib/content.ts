@@ -14,3 +14,4 @@ export const certifications: Certification[] = portfolio.certifications
 export const featured = projects.find((p) => p.featured)!
 export const email = 'rainieljevson@gmail.com'
 export const github = 'https://github.com/RjayBernales'
+export const facebook = 'https://www.facebook.com/rainiel.jevson.bernales'

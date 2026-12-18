@@ -12,16 +12,230 @@
       ],
       "status": "In progress",
       "updated": "2026-10-26",
-      "source": "",
-      "live": "",
+      "source": "https://github.com/Lights-On-Lights-Off/LPMAS-Light-Pollution-Monitoring-and-Alert-System",
+      "live": "https://lpmas-light-pollution-monitoring-an-sage.vercel.app/",
       "image": "/lpmas.webp",
       "video": "/lpmas.mp4",
       "featured": true,
-      "role": "Full-stack developer on a team project. I worked on monitoring charts, responsive dashboards and alert delivery.",
+      "role": "I worked on monitoring charts, responsive dashboards and alert delivery as part of the LPMAS team.",
       "problem": "A flower greenhouse needs both scheduled light and uninterrupted darkness. A light left on at night can go unnoticed between manual checks.",
       "decision": "I separated sensor connectivity from light status and kept chart readings within a single monitoring window. Growers can filter by sensor to see where a change began.",
       "result": "Managers can review a light incident, retry an SMS and check whether later readings returned to the target range. The dashboard image uses simulated readings.",
       "next": "The latest changes refine illumination thresholds and the manager\u2019s SMS controls."
+    },
+    {
+      "id": "zero-continent",
+      "title": "Zero_Continent",
+      "summary": "A simulated world where agents in Heaven and Earth work together. Follow a bridge design from the palace to the workshops of elves, dwarves and humans.",
+      "tags": [
+        "Multi-agent simulation",
+        "3D"
+      ],
+      "status": "In progress",
+      "updated": "2026-12-18",
+      "source": "",
+      "live": "",
+      "image": "",
+      "video": "/zero-continent.mp4",
+      "featured": false,
+      "role": "",
+      "problem": "",
+      "decision": "",
+      "result": "",
+      "next": ""
+    },
+    {
+      "id": "zero-desktop",
+      "title": "Zero_Desktop",
+      "summary": "A local desktop assistant for organizing tasks, tracking deadlines and automating everyday work on a laptop.",
+      "tags": [
+        "Local AI",
+        "Automation"
+      ],
+      "status": "In progress",
+      "updated": "2026-12-18",
+      "source": "",
+      "live": "",
+      "image": "",
+      "video": "/zero-desktop.mp4",
+      "featured": false,
+      "role": "",
+      "problem": "",
+      "decision": "",
+      "result": "",
+      "next": ""
+    },
+    {
+      "id": "trl-assessment",
+      "title": "TRL Assessment Tool",
+      "summary": "Team Hayag\u2019s APCTT hackathon project estimates a technology\u2019s readiness level from English PDF reports. Each cited passage links a finding to its source page.",
+      "tags": [
+        "Python",
+        "PDF analysis",
+        "Offline processing"
+      ],
+      "status": "Submitted",
+      "updated": "2026-12-18",
+      "source": "",
+      "live": "",
+      "image": "",
+      "video": "/trl-assessment.mp4",
+      "featured": false,
+      "role": "I was a developer on Team Hayag for the APCTT AI for Technology Readiness hackathon.",
+      "problem": "A report can describe a planned field trial alongside completed lab tests. Reviewers need to know which claims the evidence supports.",
+      "decision": "Our tool runs offline on a CPU. It searches for relevant passages across 12 checklist criteria and uses our team\u2019s rules to estimate a Technology Readiness Level (TRL).",
+      "result": "The assessment distinguishes missing evidence from an unmet criterion and can withhold a rating. The sensor report in the video is an illustrative example.",
+      "next": ""
+    },
+    {
+      "id": "smartsedimentsense",
+      "title": "SmartSedimentSense",
+      "summary": "A river monitoring prototype that maps sensor buoys and visualizes changes in flow, water level and sediment.",
+      "tags": [
+        "IoT",
+        "Water monitoring",
+        "JavaScript"
+      ],
+      "status": "In progress",
+      "updated": "2026-12-18",
+      "source": "https://github.com/Smart-SedimentSense-Buoy/Smart-Sediment-Monitoring",
+      "live": "",
+      "image": "",
+      "video": "/smartsedimentsense.mp4",
+      "featured": false,
+      "role": "",
+      "problem": "",
+      "decision": "",
+      "result": "",
+      "next": ""
+    },
+    {
+      "id": "blucarb",
+      "title": "BluCarb",
+      "summary": "Explore coastal ecosystems on a map and compare carbon estimates and review status across sites.",
+      "tags": [
+        "Blue carbon",
+        "Mapping"
+      ],
+      "status": "In progress",
+      "updated": "2026-12-18",
+      "source": "https://github.com/KPR-HACKATHON/BluCarb",
+      "live": "",
+      "image": "",
+      "video": "/blucarb.mp4",
+      "featured": false,
+      "role": "",
+      "problem": "",
+      "decision": "",
+      "result": "",
+      "next": ""
+    },
+    {
+      "id": "sagipani",
+      "title": "Sagip-Ani",
+      "summary": "A farm exchange where suppliers list crop by-products and buyers request materials for pickup.",
+      "tags": [
+        "Agriculture",
+        "Marketplace"
+      ],
+      "status": "In progress",
+      "updated": "2026-12-18",
+      "source": "https://github.com/Sagip-Ani/Sagip-Ani-Waste-to-Worth-Exchange",
+      "live": "",
+      "image": "",
+      "video": "/sagipani.mp4",
+      "featured": false,
+      "role": "",
+      "problem": "",
+      "decision": "",
+      "result": "",
+      "next": ""
+    },
+    {
+      "id": "bookeeper",
+      "title": "BooKeeper",
+      "summary": "An online bookstore for finding titles, managing a cart and placing orders with cash on delivery.",
+      "tags": [
+        "PHP",
+        "Bookstore"
+      ],
+      "status": "In progress",
+      "updated": "2026-12-18",
+      "source": "https://github.com/BooKeeper-IT41/Files",
+      "live": "",
+      "image": "",
+      "video": "/bookeeper.mp4",
+      "featured": false,
+      "role": "",
+      "problem": "",
+      "decision": "",
+      "result": "",
+      "next": ""
+    },
+    {
+      "id": "elpms",
+      "title": "ELPMS",
+      "summary": "A campus light monitoring dashboard for comparing nighttime readings across buildings at NBSC.",
+      "tags": [
+        "Light pollution",
+        "Dashboard"
+      ],
+      "status": "In progress",
+      "updated": "2026-12-18",
+      "source": "https://github.com/RjayBernales/Fixes-ELPMS",
+      "live": "",
+      "image": "",
+      "video": "/elpms.mp4",
+      "featured": false,
+      "role": "",
+      "problem": "",
+      "decision": "",
+      "result": "",
+      "next": ""
+    },
+    {
+      "id": "opportunet",
+      "title": "OpportuNet",
+      "summary": "A part-time job search for Manolo Fortich. Compare sample pay, contract length and qualifications by role.",
+      "tags": [
+        "Job search",
+        "JavaScript"
+      ],
+      "status": "In progress",
+      "updated": "2026-12-18",
+      "source": "https://github.com/OpportuNet/Company-Website",
+      "live": "",
+      "image": "",
+      "video": "/opportunet.mp4",
+      "featured": false,
+      "role": "",
+      "problem": "",
+      "decision": "",
+      "result": "",
+      "next": ""
+    },
+    {
+      "id": "TechBazaar-PH",
+      "title": "TechBazaar",
+      "summary": "An e-commerce prototype with a responsive storefront and a PHP backend.",
+      "tags": [
+        "PHP",
+        "SQL",
+        "JavaScript",
+        "Bootstrap"
+      ],
+      "status": "Released",
+      "updated": "2025-06-02",
+      "source": "https://github.com/RjayBernales/TechBazaar-PH",
+      "live": "",
+      "image": "",
+      "video": "/techbazaar.mp4",
+      "featured": false,
+      "role": "",
+      "problem": "",
+      "decision": "",
+      "result": "",
+      "next": ""
     },
     {
       "id": "PondWise",
@@ -36,7 +250,7 @@
       "status": "Released",
       "updated": "2026-11-27",
       "source": "https://github.com/RjayBernales/PondWise",
-      "live": "https://rjaybernales.github.io/PondWise/",
+      "live": "",
       "image": "/pond.webp",
       "video": "/pondwise.mp4",
       "featured": false,
@@ -68,7 +282,7 @@
     },
     {
       "id": "RJs-Profile",
-      "title": "RJ\u2019s Portfolio",
+      "title": "Portfolio",
       "summary": "A personal site with a local SQLite editor and a static publishing workflow.",
       "tags": [
         "React",
@@ -85,29 +299,6 @@
       "live": "",
       "image": "",
       "video": "/portfolio.mp4",
-      "featured": false,
-      "role": "",
-      "problem": "",
-      "decision": "",
-      "result": "",
-      "next": ""
-    },
-    {
-      "id": "TechBazaar-PH",
-      "title": "Tech Bazaar PH",
-      "summary": "An e-commerce prototype with a responsive storefront and a PHP backend.",
-      "tags": [
-        "PHP",
-        "SQL",
-        "JavaScript",
-        "Bootstrap"
-      ],
-      "status": "Released",
-      "updated": "2025-06-02",
-      "source": "https://github.com/RjayBernales/TechBazaar-PH",
-      "live": "https://rjaybernales.github.io/TechBazaar-PH/",
-      "image": "",
-      "video": "/techbazaar.mp4",
       "featured": false,
       "role": "",
       "problem": "",
@@ -164,6 +355,36 @@
       "id": "dean",
       "title": "Dean\u2019s Lister",
       "detail": "Northern Bukidnon State College",
+      "url": ""
+    },
+    {
+      "id": "hackathon-techfest",
+      "title": "AI Hackathon TechFest",
+      "detail": "Team finalist",
+      "url": ""
+    },
+    {
+      "id": "hackathon-agri-nextgen",
+      "title": "Agri-NextGen Hackathon",
+      "detail": "Team finalist \u00b7 UPLB TTBDO \u00b7 September 2026",
+      "url": ""
+    },
+    {
+      "id": "hackathon-pitchup",
+      "title": "PitchUp 4",
+      "detail": "Team finalist \u00b7 Three Zero Club \u00d7 NWTF \u00b7 December 2026",
+      "url": ""
+    },
+    {
+      "id": "hackathon-meta",
+      "title": "Meta AI Global Hackathon",
+      "detail": "Team finalist \u00b7 Meta AI \u00d7 Cerebral Valley \u00b7 October 2026",
+      "url": ""
+    },
+    {
+      "id": "hackathon-apctt",
+      "title": "APCTT AI for Technology Readiness",
+      "detail": "Team finalist \u00b7 ESCAP-APCTT \u00b7 October 2026",
       "url": ""
     }
   ],

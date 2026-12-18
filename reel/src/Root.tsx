@@ -1,3 +1,11 @@
+import { TRLComposition } from "./TRLAssessment";
+import { JobsComposition } from "./OpportuNet";
+import { BookComposition } from "./BooKeeper";
+import { BlueComposition } from "./BluCarb";
+import { BuoyComposition } from "./Sediment";
+import { SagipComposition } from "./SagipAni";
+import { ZeroContinentComposition } from "./ZeroContinent";
+import { ZeroDesktopComposition } from "./ZeroDesktop";
 import { MyComposition } from "./Composition";
 import { PondWiseComposition } from "./PondWise";
 import { FieldFixComposition } from "./FieldFix";
@@ -14,6 +22,14 @@ export const RemotionRoot: React.FC = () => {
       <TechBazaarComposition />
       <PortfolioComposition />
       <ElpmsComposition />
+      <ZeroDesktopComposition />
+      <TRLComposition />
+      <ZeroContinentComposition />
+      <SagipComposition />
+      <BuoyComposition />
+      <BlueComposition />
+      <BookComposition />
+      <JobsComposition />
     </>
   );
 };

@@ -3,8 +3,8 @@ import { useState } from 'react'
 import { ArrowUp } from 'lucide-react'
 import Navbar from './components/Navbar'
 import HeroSection from './components/HeroSection'
-import AboutSection from './components/AboutSection'
-import SkillsSection from './components/SkillsSection'
+import AboutSection, { ExperienceSection } from './components/AboutSection'
+import SkillsSection, { AchievementsSection } from './components/SkillsSection'
 import ProjectsSection, { Details } from './components/ProjectsSection'
 import ContactSection from './components/ContactSection'
 import type { Project } from './lib/content'
@@ -20,9 +20,11 @@ export default function App() {
       <Navbar />
       <main className="wrap">
         <HeroSection />
-        <ProjectsSection show={setSelected} />
-        <SkillsSection show={setSelected} />
+        <ProjectsSection show={setSelected} active={!selected} />
+        <AchievementsSection />
         <AboutSection />
+        <SkillsSection show={setSelected} />
+        <ExperienceSection show={setSelected} />
         <ContactSection />
       </main>
       <footer className="wrap row">

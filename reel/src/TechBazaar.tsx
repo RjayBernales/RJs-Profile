@@ -1,139 +1,367 @@
-import { Composition, Sequence, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
-import { AudioTrack, Browser, Callout, Chips, DUR, EndCard, Eyebrow, Fade, FilmShell, FPS, Notice, Phone, Rise, clamp } from "./common";
-
-const A = "#b18cff", A2 = "#6ab8ff", BG = "#100a22";
-const PRODUCTS = [
-  ["Lenovo Tab Pro", "₱19,156.18", "#8d7bff"],
-  ["GRAYBACK AMD Ryzen 5", "₱54,334.99", "#5cc8ff"],
-  ["Samsung Galaxy A36 5G", "₱17,920.50", "#7ee2a8"],
-  ["DOQAUS Headphones", "₱1,606.46", "#ffb35c"],
-] as const;
-
-function ProductCards({ compact = false }: { compact?: boolean }) {
-  const f = useCurrentFrame();
+import {
+  AbsoluteFill,
+  Audio,
+  Composition,
+  Sequence,
+  staticFile,
+  useCurrentFrame,
+} from "remotion";
+import { Film, Head, Kicker, Lift, Note, Picture, ease, pos } from "./Film";
+const ink = "#161335",
+  violet = "#5838d9",
+  acid = "#dfff76";
+const products = [
+  "DOQAUS headphones",
+  "Galaxy A36 5G",
+  "Ryzen 5 desktop",
+  "Lenovo Tab Pro",
+];
+const price = ["₱1,606.46", "₱17,920.99", "₱54,334.99", "₱19,156.18"];
+function Device({ id, size }: { id: number; size: number }) {
   return (
-    <div style={{ display: "flex", gap: 24 }}>
-      {PRODUCTS.map(([name, price, color], i) => (
-        <div key={name} style={{ flex: 1, background: "#ffffff", color: "#17203a", borderRadius: 20, padding: compact ? "20px" : "26px",
-          opacity: interpolate(f, [i * 11, i * 11 + 15], [0, 1], clamp), translate: `0 ${interpolate(f, [i * 11, i * 11 + 17], [52, 0], clamp)}px`, boxShadow: "0 24px 60px #0007" }}>
-          <div style={{ height: compact ? 90 : 120, borderRadius: 14, background: `linear-gradient(145deg, ${color}33, ${color}11)`, display: "flex", alignItems: "center", justifyContent: "center" }}>
-            <div style={{ width: 54, height: 54, borderRadius: 14, background: color }} />
-          </div>
-          <div style={{ fontSize: compact ? 22 : 25, fontWeight: 700, marginTop: 16, lineHeight: 1.2 }}>{name}</div>
-          <div style={{ fontSize: compact ? 21 : 24, color: "#2456c8", fontWeight: 800, marginTop: 7 }}>{price}</div>
-          <div style={{ marginTop: 14, background: "#2456c8", color: "#fff", textAlign: "center", fontSize: 21, fontWeight: 700, padding: "10px", borderRadius: 9 }}>Add to Cart</div>
-        </div>
-      ))}
+    <div
+      style={{
+        width: size,
+        height: size,
+        overflow: "hidden",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        background: "white",
+        borderRadius: "50%",
+      }}
+    >
+      <Picture
+        file={"f" + (id + 1) + ".png"}
+        style={{ width: "117%", flexShrink: 0 }}
+      />
     </div>
   );
 }
-
-function Hook() {
-  return (
-    <Fade dur={4 * FPS} style={{ background: `linear-gradient(120deg, #2456c8, #7b3fd4)`, padding: "76px 96px" }}>
-      <Eyebrow color="#ffe9a8">New arrivals are here</Eyebrow>
-      <Rise><div style={{ fontSize: 108, fontWeight: 800, lineHeight: 1.02, letterSpacing: -3, marginTop: 24 }}>Tech you want.<br />Prices you trust.</div></Rise>
-      <div style={{ marginTop: 52 }}><ProductCards compact /></div>
-    </Fade>
-  );
-}
-
-function Brand() {
-  return (
-    <Fade dur={3 * FPS} style={{ background: BG, alignItems: "center", justifyContent: "center", textAlign: "center" }}>
-      <Rise><div style={{ fontSize: 118, fontWeight: 800, letterSpacing: -3 }}>Tech Bazaar <span style={{ color: A }}>PH</span></div></Rise>
-      <Rise delay={10}><div style={{ fontSize: 35, color: "#e2dbf8", marginTop: 16 }}>A full storefront and PHP backend, built end to end</div></Rise>
-    </Fade>
-  );
-}
-
-function Desktop() {
-  return (
-    <Fade dur={5 * FPS} style={{ background: `radial-gradient(ellipse at 72% 40%, ${A}22, ${BG} 68%)`, padding: "60px 86px" }}>
-      <Rise><div style={{ fontSize: 57, fontWeight: 700 }}>Browse. Cart. Checkout.</div></Rise>
-      <div style={{ marginTop: 32 }}><Browser src="promo/techbazaar-desktop.png" height={610} /></div>
-      <Callout x={760} y={560} tx={820} ty={390} title="FEATURED PRODUCTS" body="Real prices, real stock" color={A} delay={26} />
-      <Callout x={1520} y={360} tx={1360} ty={300} title="YOUR CART" body="Saved per account" color={A2} delay={54} />
-    </Fade>
-  );
-}
-
-function CartScene() {
+function Drop({ outro = false }: { outro?: boolean }) {
   const f = useCurrentFrame();
-  const { fps } = useVideoConfig();
-  const count = Math.round(interpolate(f, [16, 3.4 * fps], [0, 3], clamp));
-  const total = ["₱0.00", "₱19,156.18", "₱73,491.17", "₱75,097.63"][count];
   return (
-    <Fade dur={5 * FPS} style={{ background: `linear-gradient(180deg, ${BG}, #07040f)`, padding: "72px 100px" }}>
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-        <div><Eyebrow color={A}>From browse to bought</Eyebrow><div style={{ fontSize: 62, fontWeight: 700, marginTop: 20 }}>The cart does the math.</div></div>
-        <div style={{ background: "#ffffff10", border: "1px solid #ffffff26", borderRadius: 22, padding: "22px 32px", textAlign: "right" }}>
-          <div style={{ fontSize: 27, color: "#cdc4f2" }}>Cart · {count} item{count === 1 ? "" : "s"}</div>
-          <div style={{ fontSize: 52, fontWeight: 800, color: A }}>{total}</div>
-        </div>
+    <AbsoluteFill
+      style={{
+        background: "linear-gradient(110deg,#3921a4,#7b4dff)",
+        padding: "181px 117px",
+      }}
+    >
+      {[0, 1, 2].map((i) => (
+        <div
+          key={i}
+          style={{
+            ...pos(1070 - i * 89, 160 - i * 89),
+            width: 760 + i * 178,
+            height: 760 + i * 178,
+            border: "4px solid #ffffff44",
+            borderRadius: "50%",
+            scale: String(
+              0.7 +
+                0.32 * ease(f, i * 6, 49 + i * 6) +
+                0.045 * Math.sin(f * 0.06 + i),
+            ),
+          }}
+        />
+      ))}
+      <div
+        style={{
+          ...pos(1070, 160),
+          transform:
+            "rotate(" +
+            (-14 + 22 * ease(f, 0, 110)) +
+            "deg) scale(" +
+            (0.61 + 0.39 * ease(f, 0, 32)) +
+            ")",
+        }}
+      >
+        <Device id={outro ? 1 : 0} size={760} />
       </div>
-      <div style={{ marginTop: 48 }}><ProductCards /></div>
-      <div style={{ marginTop: 36, display: "flex", gap: 18 }}>
-        {["Account", "Cart", "Checkout", "Order confirmed"].map((s, i) => (
-          <div key={s} style={{ padding: "15px 24px", borderRadius: 99, fontSize: 26, fontWeight: 700,
-            background: f > (0.8 + i * 0.7) * fps ? A : "#ffffff12", color: f > (0.8 + i * 0.7) * fps ? "#170d33" : "#cfc8ee",
-            opacity: interpolate(f, [i * 10, i * 10 + 12], [0, 1], clamp) }}>{s}</div>
+      <div style={{ marginTop: 45 }}>
+        <Kicker color={acid}>
+          {outro ? "Online storefront" : "Tech Bazaar PH"}
+        </Kicker>
+        <Head style={{ fontSize: 151, marginTop: 48 }}>
+          {outro ? (
+            <>
+              Tech
+              <br />
+              Bazaar PH
+            </>
+          ) : (
+            <>
+              Sound
+              <br />
+              <span style={{ color: acid }}>upgrade?</span>
+            </>
+          )}
+        </Head>
+        <Note style={{ marginTop: 32 }}>
+          {outro
+            ? "Find your next device."
+            : "Start with a pair of headphones."}
+        </Note>
+      </div>
+    </AbsoluteFill>
+  );
+}
+function Shelf() {
+  const f = useCurrentFrame();
+  return (
+    <AbsoluteFill
+      style={{ background: "#eeeaff", color: ink, padding: "95px 110px" }}
+    >
+      <Kicker color={violet}>Featured products / Demo prices</Kicker>
+      <Head style={{ marginTop: 30, fontSize: 99 }}>
+        What else is on your list?
+      </Head>
+      {products.map((name, i) => (
+        <Lift
+          key={name}
+          delay={i * 9 + 10}
+          style={{
+            ...pos(102 + i * 432, 375),
+            width: 412,
+            textAlign: "center",
+          }}
+        >
+          <div
+            style={{
+              translate: "0 " + 12 * Math.sin(f * 0.055 + i) + "px",
+              margin: "auto",
+              width: 376,
+            }}
+          >
+            <Device id={i} size={376} />
+          </div>
+          <div style={{ fontSize: 36, marginTop: 48, letterSpacing: -1 }}>
+            {name}
+          </div>
+          <div
+            style={{
+              fontSize: 45,
+              marginTop: 16,
+              color: violet,
+              letterSpacing: -1,
+            }}
+          >
+            {price[i]}
+          </div>
+        </Lift>
+      ))}
+    </AbsoluteFill>
+  );
+}
+function Cart() {
+  const f = useCurrentFrame();
+  return (
+    <AbsoluteFill
+      style={{ background: "white", color: ink, padding: "105px 120px" }}
+    >
+      <Head style={{ fontSize: 94 }}>
+        Pair the phone with <span style={{ color: violet }}>headphones.</span>
+      </Head>
+      <Lift
+        delay={8}
+        style={{
+          ...pos(101, 285),
+          width: 932,
+          height: 512,
+          overflow: "hidden",
+        }}
+      >
+        <Picture
+          file="techbazaar-desktop.png"
+          style={{ ...pos(-1332, -646), width: 2670 }}
+        />
+      </Lift>
+      {["Galaxy A36 5G", "DOQAUS"].map((item, i) => {
+        const at = 51 + i * 54;
+        return (
+          <div
+            key={item}
+            style={{
+              ...pos(139 + i * 460, 674),
+              width: 405,
+              height: 86,
+              border: "7px solid " + violet,
+              borderRadius: 25,
+              opacity: ease(f, at - 12, at) - ease(f, at + 14, at + 26),
+              scale: String(1.15 - 0.15 * ease(f, at - 12, at)),
+            }}
+          />
+        );
+      })}
+      <div style={{ ...pos(1230, 369), width: 580, fontSize: 47 }}>
+        <Kicker color={violet}>Your cart</Kicker>
+        <Lift delay={51} style={{ marginTop: 42 }}>
+          + Galaxy A36 5G
+        </Lift>
+        <Lift delay={105} style={{ marginTop: 38 }}>
+          + Headphones
+        </Lift>
+      </div>
+      <div
+        style={{
+          ...pos(119, 815),
+          width: 1682,
+          borderTop: "3px solid " + ink,
+          paddingTop: 36,
+          fontSize: 73,
+          display: "flex",
+          justifyContent: "space-between",
+        }}
+      >
+        <span>{f < 51 ? "Empty cart" : f < 105 ? "1 item" : "2 items"}</span>
+        <span style={{ color: violet }}>
+          {f < 51 ? "₱0.00" : f < 105 ? price[1] : "₱19,527.45"}
+        </span>
+      </div>
+      <Sequence from={51}>
+        <Audio src={staticFile("audio/sfx-pop.wav")} volume={0.21} />
+      </Sequence>
+      <Sequence from={105}>
+        <Audio src={staticFile("audio/sfx-pop.wav")} volume={0.21} />
+      </Sequence>
+    </AbsoluteFill>
+  );
+}
+function Checkout() {
+  const f = useCurrentFrame();
+  return (
+    <AbsoluteFill style={{ background: ink, padding: "245px 125px" }}>
+      <Kicker color={acid}>Demo checkout</Kicker>
+      <Head style={{ marginTop: 49, fontSize: 115 }}>
+        Check the total.
+        <br />
+        Place the order.
+      </Head>
+      <Note style={{ marginTop: 48 }}>Review both items before you pay.</Note>
+      <Lift
+        style={{
+          ...pos(1100, 129),
+          width: 670,
+          height: 821,
+          background: "#fff",
+          borderRadius: 34,
+          padding: "68px 55px",
+          boxSizing: "border-box",
+          color: ink,
+          fontSize: 41,
+          letterSpacing: -1,
+          rotate: -4 + 4 * ease(f, 0, 86) + "deg",
+        }}
+      >
+        <Kicker color={violet}>Order summary</Kicker>
+        {["Galaxy A36", "Headphones", "Total"].map((s, i) => (
+          <Lift
+            key={s}
+            delay={10 + i * 11}
+            style={{
+              display: "flex",
+              justifyContent: "space-between",
+              marginTop: 58,
+              paddingTop: 29,
+              borderTop: "2px dashed #bbb",
+            }}
+          >
+            <span>{s}</span>
+            <span>{[price[1], price[0], "₱19,527.45"][i]}</span>
+          </Lift>
         ))}
-      </div>
-    </Fade>
-  );
-}
-
-function PhoneScene() {
-  return (
-    <Fade dur={5 * FPS} style={{ background: `radial-gradient(ellipse at 78% 55%, ${A}26, ${BG} 66%)` }}>
-      <div style={{ position: "absolute", left: 100, top: 0, bottom: 0, width: 760, display: "flex", flexDirection: "column", justifyContent: "center" }}>
-        <Eyebrow color={A}>Cross-platform shopping</Eyebrow>
-        <div style={{ fontSize: 88, fontWeight: 700, lineHeight: 1.05, marginTop: 26 }}>Shop anywhere.<br /><span style={{ color: A }}>Sell everywhere.</span></div>
-        <div style={{ marginTop: 36 }}><Chips color={A} /></div>
-        <div style={{ marginTop: 46 }}><Notice title="Tech Bazaar PH · Order" body="Your order is confirmed. Thank you for shopping." color={A} delay={34} /></div>
-      </div>
-      <div style={{ position: "absolute", right: 150, top: 105 }}><Phone img="promo/techbazaar-mobile.png" /></div>
-    </Fade>
-  );
-}
-
-function Features() {
-  return (
-    <Fade dur={4 * FPS} style={{ background: BG, padding: "70px 88px" }}>
-      <Eyebrow color={A}>Under the hood</Eyebrow>
-      <div style={{ display: "flex", gap: 42, marginTop: 42 }}>
-        <div style={{ flex: 1, display: "flex", flexDirection: "column", gap: 22 }}>
-          {[["PHP + SQL backend", "Sessions, CRUD and orders"], ["Accounts & reviews", "Shoppers rate what they buy"], ["Responsive storefront", "Bootstrap from phone to desktop"]].map(([t, b], i) => (
-            <Rise key={t} delay={i * 15}>
-              <div style={{ padding: "29px 34px", borderRadius: 23, background: "#ffffff0f", border: "1px solid #ffffff22" }}>
-                <div style={{ fontSize: 38, fontWeight: 700 }}><span style={{ color: A, marginRight: 15 }}>{String(i + 1).padStart(2, "0")}</span>{t}</div>
-                <div style={{ fontSize: 28, color: "#d9d2f5", marginTop: 7 }}>{b}</div>
-              </div>
-            </Rise>
-          ))}
+        <div
+          style={{
+            background: f > 100 ? acid : violet,
+            color: f > 100 ? ink : "white",
+            borderRadius: 60,
+            padding: 30,
+            textAlign: "center",
+            marginTop: 65,
+            scale: String(1 - 0.07 * Math.exp(-(((f - 100) / 5) ** 2))),
+          }}
+        >
+          {f > 100 ? "Order placed ✓" : "Place order"}
         </div>
-        <div style={{ width: 740 }}><Browser src="promo/techbazaar-desktop.png" height={430} /></div>
-      </div>
-    </Fade>
+      </Lift>
+    </AbsoluteFill>
   );
 }
-
+function Parcel() {
+  const f = useCurrentFrame();
+  return (
+    <AbsoluteFill style={{ background: acid, color: ink }}>
+      <div
+        style={{
+          ...pos(155, 180),
+          transform:
+            "translateY(" +
+            (110 - 110 * ease(f, 0, 36) + 12 * Math.sin(f / 16)) +
+            "px)",
+        }}
+      >
+        <svg width="715" height="740" viewBox="0 0 710 740">
+          <ellipse cx="355" cy="671" rx="295" ry="39" fill="#15133221" />
+          <path d="M42 190L355 32 668 190 355 345Z" fill="#ab91ff" />
+          <path d="M42 190V505L355 674V345Z" fill={violet} />
+          <path d="M355 345V674L668 505V190Z" fill="#342385" />
+          <path d="M155 132L230 95 548 249V413L471 451V288Z" fill="#fff" />
+          <path
+            d="M115 348L175 439 292 346"
+            stroke={acid}
+            strokeWidth="30"
+            fill="none"
+            strokeLinecap="round"
+            strokeDasharray="300"
+            strokeDashoffset={300 * (1 - ease(f, 32, 78))}
+          />
+        </svg>
+      </div>
+      <div style={pos(955, 337)}>
+        <Kicker color={violet}>Tech Bazaar PH</Kicker>
+        <Head style={{ marginTop: 37, fontSize: 113 }}>Order placed.</Head>
+        <Note style={{ marginTop: 35 }}>
+          Sign in to review your orders
+          <br />
+          and check their status.
+        </Note>
+      </div>
+      <Sequence from={32}>
+        <Audio src={staticFile("audio/sfx-ding.wav")} volume={0.2} />
+      </Sequence>
+    </AbsoluteFill>
+  );
+}
 export function TechBazaarFilm() {
   return (
-    <FilmShell bg={BG}>
-      <Sequence durationInFrames={4 * FPS}><Hook /></Sequence>
-      <Sequence from={4 * FPS} durationInFrames={3 * FPS}><Brand /></Sequence>
-      <Sequence from={7 * FPS} durationInFrames={5 * FPS}><Desktop /></Sequence>
-      <Sequence from={12 * FPS} durationInFrames={5 * FPS}><CartScene /></Sequence>
-      <Sequence from={17 * FPS} durationInFrames={5 * FPS}><PhoneScene /></Sequence>
-      <Sequence from={22 * FPS} durationInFrames={4 * FPS}><Features /></Sequence>
-      <Sequence from={26 * FPS} durationInFrames={4 * FPS}><EndCard brand="Tech Bazaar PH" tagline="Affordable tech you can trust." color={A} color2={A2} bg={BG} /></Sequence>
-      <AudioTrack music="audio/music2-techbazaar.wav" cuts={[4 * FPS, 7 * FPS, 12 * FPS, 17 * FPS, 22 * FPS, 26 * FPS]} />
-    </FilmShell>
+    <Film score="T" color="#9e85ff" background={ink}>
+      <Sequence name="Sound upgrade" durationInFrames={120}>
+        <Drop />
+      </Sequence>
+      <Sequence name="Shop the range" from={120} durationInFrames={180}>
+        <Shelf />
+      </Sequence>
+      <Sequence name="Build a bundle" from={300} durationInFrames={180}>
+        <Cart />
+      </Sequence>
+      <Sequence name="Review the receipt" from={480} durationInFrames={150}>
+        <Checkout />
+      </Sequence>
+      <Sequence name="Order placed" from={630} durationInFrames={150}>
+        <Parcel />
+      </Sequence>
+      <Sequence name="Find your device" from={780} durationInFrames={120}>
+        <Drop outro />
+      </Sequence>
+    </Film>
   );
 }
-
 export const TechBazaarComposition = () => (
-  <Composition id="TechBazaarPH" component={TechBazaarFilm} durationInFrames={DUR} fps={FPS} width={1920} height={1080} />
+  <Composition
+    id="TechBazaarPH"
+    component={TechBazaarFilm}
+    durationInFrames={900}
+    fps={30}
+    width={1920}
+    height={1080}
+  />
 );
