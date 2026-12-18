@@ -11,12 +11,12 @@ Use Node 24 or 26 with built-in SQLite. Run `npm ci` and `npm run dev`. The firs
 ## Edit and publish
 
 1. Run `npm run content -- edit` once to create `.private/edit.json`. Reuse the file for subsequent edits. Rename it first if you need a fresh export from SQLite.
-2. Edit the JSON locally. Each collection uses stable string IDs. Array order controls display. A project’s tags connect it to skill groups by exact spelling. Use one featured project, an ISO update date and a status of Released, In progress or Archived. Set published to false for drafts. Keep optional links blank or use HTTPS. Place approved media in public with paths like /lpmas.webp.
+2. Edit the JSON locally. Each collection uses stable string IDs. Array order controls display. A project’s tags connect it to skill groups by exact spelling. Use one featured project, an ISO update date and a status of Released, In progress, Submitted or Archived. Set published to false for drafts. Keep optional links blank or use HTTPS. Place approved media in public with paths like /lpmas.webp.
 3. Run `npm run content -- import` to replace the collections transactionally. It takes SQLite snapshots before and after the change. To import a different complete file append its path. Restart the dev server if needed.
 4. Run `npm test`, `npm run lint`, `npm run build` and `npm run preview`. Review the exported content in src/generated. Only allowlisted fields from published rows are exported.
 5. Run `npm run deploy` from the laptop with Wrangler logged in to the correct Cloudflare account. This rebuilds locally before uploading dist. If changing the domain, update the social image URL in index.html. For a fresh machine or CI, restore SQLite first or deliberately refresh the public seed from the reviewed export. A clean checkout otherwise publishes the initial content.
 
-The first achievement appears on the portrait. To publish a credential, add an object to certifications using this shape and replace every sample value with verified information.
+The first achievement is highlighted in Achievements. Finalist entries with IDs beginning with `hackathon-` also appear in Project Experience. To publish a credential, add an object to certifications using this shape and replace every sample value with verified information.
 
 ```json
 {"id":"example","title":"Credential","issuer":"Issuer","issued":"2026-01","expires":"","url":"https://example.org/verify"}
@@ -26,7 +26,9 @@ The CV link appears when src/assets/CV.pdf exists. Verify it is suitable for pub
 
 ## Media
 
-The LPMAS case study uses simulated readings in the monitoring UI. The 16-second promotional film uses animated illustrations and on-screen copy. Playback is muted and loops automatically unless reduced motion is requested. Its Remotion project stays separate from the site. Run `npm --prefix reel ci` and `npm --prefix reel run dev` for Studio. Use `npm run reel` to regenerate public/lpmas.mp4 before building. The PondWise image uses the demo workspace.
+The featured record leads the section. The project with ID `zero-continent` takes the second featured position. Remaining cards follow collection order and show the first two tags. Put each web video and its matching poster in public, for example `lpmas.mp4` and `lpmas-poster.webp`. The masters live in Promotional video. See [the Remotion guide](reel/README.md) for production details. The older `npm run reel` command overwrites the web copy with the shorter LPMAS cut.
+
+Visible clips autoplay muted and loop. The speaker button enables one soundtrack at a time. Leaving the viewport or opening project details pauses the background clip and resets its sound. The LPMAS case study uses simulated readings and the PondWise image uses the demo workspace.
 
 ## Recovery
 

@@ -47,8 +47,10 @@ export default function Navbar() {
         >
           <a href="#projects">Work</a>
           <a href="#achievements">Achievements</a>
-          <a href="#skills">Skills</a>
           <a href="#about">About</a>
+          <a href="#training">Training</a>
+          <a href="#skills">Skills</a>
+          <a href="#experience">Experience</a>
         </nav>
         <a className="outline" href="#contact" onClick={() => setOpen(false)}>
           Let’s talk <ArrowUpRight />

@@ -29,3 +29,6 @@ src/generated/
 *.sqlite*
 
 .wrangler/
+
+# Personal CV reference scans
+/docs/me/

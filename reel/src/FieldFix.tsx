@@ -1,156 +1,327 @@
-import { Composition, Img, Sequence, interpolate, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
-import { AudioTrack, Browser, Callout, Chips, DUR, EndCard, Eyebrow, Fade, FilmShell, FPS, Notice, Phone, Rise, clamp } from "./common";
-
-const A = "#57c7e3", A2 = "#7ee2a8", BG = "#071422";
-
-function Telemetry({ height = 330 }: { height?: number }) {
+import { AbsoluteFill, Composition, Sequence, useCurrentFrame } from "remotion";
+import { Film, Head, Kicker, Lift, Note, Picture, ease, pos } from "./Film";
+const lime = "#91f3c6",
+  orange = "#ff956a";
+function Trace({ fixed = false }: { fixed?: boolean }) {
   const f = useCurrentFrame();
-  const { fps } = useVideoConfig();
-  const draw = interpolate(f, [8, 2.2 * fps], [0, 1], clamp);
-  const pts: string[] = [];
-  for (let i = 0; i <= 60; i++) {
-    const x = 40 + i * 15;
-    const fresh = i < 34;
-    const y = fresh ? 150 - 34 * Math.sin(i * 0.55) - (i % 7) * 3 : 238;
-    pts.push(`${x} ${y}`);
-  }
-  const upto = Math.max(2, Math.floor(60 * draw));
+  const path = Array.from({ length: 201 }, (_, i) => [
+    i * 10 - 35,
+    793 + 63 * Math.sin(i / 9) + 43 * Math.cos(i / 5.6) + 9 * Math.sin(i / 2),
+  ])
+    .map((p) => p.join(","))
+    .join(" ");
+  const x = 300 + f * 17;
   return (
-    <svg viewBox="0 0 960 300" style={{ width: "100%", height }}>
-      {[70, 140, 210].map((y) => <path key={y} d={`M40 ${y}H930`} stroke="#5b7a9440" />)}
-      <path d={`M${pts.slice(0, upto).join(" L")}`} fill="none" stroke={A} strokeWidth={6} strokeLinecap="round" />
-      <path d="M550 238H930" stroke="#ff9c60" strokeWidth={3} strokeDasharray="9 8" opacity={draw > 0.62 ? 1 : 0} />
-      {draw > 0.62 && <text x={700} y={272} fill="#ff9c60" fontSize={25} fontWeight={700}>DELIVERY STALE</text>}
-    </svg>
-  );
-}
-
-function Hook() {
-  return (
-    <Fade dur={4 * FPS} style={{ background: `linear-gradient(180deg, #0a1e33, ${BG})`, padding: "80px 100px" }}>
-      <Eyebrow color={A}>Environmental monitoring stations</Eyebrow>
-      <div style={{ display: "flex", gap: 60, alignItems: "center", marginTop: 30 }}>
-        <div style={{ width: 760 }}>
-          <Rise><div style={{ fontSize: 108, fontWeight: 700, lineHeight: 1.03, letterSpacing: -3 }}>Why did the<br /><span style={{ color: A }}>readings stop?</span></div></Rise>
-          <Rise delay={14}><div style={{ fontSize: 33, color: "#d4e9f4", marginTop: 28 }}>A frozen dashboard can look like a failed sensor — even when the station is still collecting.</div></Rise>
-        </div>
-        <div style={{ flex: 1, background: "#0d2136", border: "1px solid #ffffff20", borderRadius: 24, padding: "26px 10px" }}><Telemetry /></div>
+    <AbsoluteFill
+      style={{
+        background: "radial-gradient(ellipse at 72% 85%,#124a4b,#071825 75%)",
+      }}
+    >
+      <svg width="1920" height="1080">
+        {Array.from({ length: 11 }, (_, i) => (
+          <path
+            key={i}
+            d={"M0 " + (550 + i * 50) + "h1920"}
+            stroke="#ffffff16"
+            strokeWidth="2"
+          />
+        ))}
+        <clipPath id="draw">
+          <rect width={x} height="1080" />
+        </clipPath>
+        <g clipPath="url(#draw)">
+          <polyline points={path} stroke={lime} strokeWidth="10" fill="none" />
+          {!fixed && (
+            <>
+              <path
+                d="M870 555v450"
+                stroke={orange}
+                strokeWidth="3"
+                strokeDasharray="10 12"
+              />
+              <path d="M870 793H1920" stroke={orange} strokeWidth="9" />
+              <circle cx="870" cy="793" r="18" fill={orange} />
+            </>
+          )}
+        </g>
+      </svg>
+      <div style={pos(125, 137)}>
+        <Kicker color={lime}>FieldFix / Station simulator</Kicker>
+        <Head style={{ marginTop: 39, fontSize: 117 }}>
+          {fixed ? (
+            <>
+              FieldFix
+              <br />
+              <span style={{ color: lime }}>Prove the repair worked.</span>
+            </>
+          ) : (
+            <>
+              The sensor is still running.
+              <br />
+              <span style={{ color: orange }}>Why did the data stop?</span>
+            </>
+          )}
+        </Head>
       </div>
-    </Fade>
+      <Lift
+        delay={32}
+        style={{
+          ...pos(950, 630),
+          fontSize: 39,
+          letterSpacing: 0,
+          color: fixed ? lime : orange,
+        }}
+      >
+        {fixed ? "Fresh samples arriving" : "Dashboard frozen"}
+      </Lift>
+    </AbsoluteFill>
   );
 }
-
-function Brand() {
-  return (
-    <Fade dur={3 * FPS} style={{ background: BG, alignItems: "center", justifyContent: "center", textAlign: "center" }}>
-      <Rise><div style={{ fontSize: 124, fontWeight: 800, letterSpacing: -3 }}>Field<span style={{ color: A }}>Fix</span></div></Rise>
-      <Rise delay={10}><div style={{ fontSize: 35, color: "#d8ecf6", marginTop: 16 }}>Evidence before action. Verified recovery after repair.</div></Rise>
-    </Fade>
-  );
-}
-
-function Desktop() {
-  return (
-    <Fade dur={5 * FPS} style={{ background: `radial-gradient(ellipse at 72% 40%, ${A}20, ${BG} 68%)`, padding: "60px 86px" }}>
-      <Rise><div style={{ fontSize: 57, fontWeight: 700 }}>Find where delivery stops.</div></Rise>
-      <div style={{ marginTop: 32 }}><Browser src="promo/fieldfix-desktop.png" height={610} /></div>
-      <Callout x={620} y={520} tx={660} ty={360} title="DEVICE VS DASHBOARD" body="Compare both sides of delivery" color={A} delay={26} />
-      <Callout x={1420} y={640} tx={1300} ty={430} title="DIAGNOSTICS" body="Every check leaves evidence" color={A2} delay={54} />
-    </Fade>
-  );
-}
-
-function Diagnosis() {
+function Evidence() {
   const f = useCurrentFrame();
-  const { fps } = useVideoConfig();
-  const steps = [
-    ["Get station status", "Station is sampling on device"],
-    ["Compare local vs dashboard", "Local fresh · dashboard stale"],
-    ["Check transport config", "Topic delivery found paused"],
-    ["Approve one exact change", "Nothing changes without you"],
-  ];
   return (
-    <Fade dur={5 * FPS} style={{ background: `linear-gradient(180deg, ${BG}, #040c16)`, padding: "72px 100px" }}>
-      <Eyebrow color={A}>Step by step, with evidence</Eyebrow>
-      <div style={{ fontSize: 62, fontWeight: 700, marginTop: 22 }}>Trace it. Then fix it.</div>
-      <div style={{ display: "flex", gap: 50, marginTop: 42 }}>
-        <div style={{ flex: 1, display: "flex", flexDirection: "column", gap: 20 }}>
-          {steps.map(([t, b], i) => {
-            const at = (0.55 + i * 0.8) * fps;
-            const done = f > at;
-            return (
-              <div key={t} style={{ display: "flex", gap: 22, alignItems: "center", padding: "25px 30px", borderRadius: 22, background: "#ffffff0e", border: `1px solid ${done ? A2 : "#ffffff22"}`,
-                opacity: interpolate(f, [i * 12, i * 12 + 14], [0, 1], clamp) }}>
-                <span style={{ width: 48, height: 48, borderRadius: 99, background: done ? A2 : "#ffffff1c", color: done ? "#07271a" : "#fff", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 26, fontWeight: 800 }}>{done ? "✓" : i + 1}</span>
-                <div><div style={{ fontSize: 35, fontWeight: 700 }}>{t}</div><div style={{ fontSize: 27, color: "#c8e4f2", marginTop: 4 }}>{b}</div></div>
-              </div>
-            );
-          })}
-        </div>
-        <div style={{ width: 560, display: "flex", alignItems: "center", justifyContent: "center" }}>
-          <div style={{ border: `4px solid ${A2}`, color: A2, fontSize: 43, fontWeight: 800, padding: "26px 38px", borderRadius: 18, rotate: "-7deg", textAlign: "center", lineHeight: 1.15,
-            opacity: interpolate(f, [3.1 * fps, 3.45 * fps], [0, 1], clamp), scale: String(interpolate(f, [3.1 * fps, 3.5 * fps], [1.7, 1], clamp)) }}>
-            RECOVERY<br />VERIFIED
+    <AbsoluteFill style={{ padding: "120px 125px" }}>
+      <Kicker color={lime}>01 / Station simulator</Kicker>
+      <Head style={{ marginTop: 34 }}>Compare both ends.</Head>
+      {["Local sensor", "Dashboard"].map((s, i) => (
+        <Lift
+          key={s}
+          delay={12 + i * 10}
+          style={{
+            ...pos(125, 400 + i * 237),
+            width: 1650,
+            borderTop: "2px solid #ffffff38",
+            paddingTop: 42,
+            display: "flex",
+            alignItems: "center",
+            fontSize: 63,
+          }}
+        >
+          <div style={{ width: 565 }}>{s}</div>
+          <div
+            style={{
+              width: 620,
+              color: i ? orange : lime,
+              fontSize: 110,
+              fontVariantNumeric: "tabular-nums",
+            }}
+          >
+            {i ? "16.38" : (17.11 + Math.floor(f / 12) * 0.05).toFixed(2)}{" "}
+            <span style={{ fontSize: 41 }}>NTU</span>
           </div>
+          <div
+            style={{
+              color: i ? orange : lime,
+              fontSize: 46,
+              letterSpacing: -1,
+            }}
+          >
+            {i ? Math.floor(f / 30) + 7 + "s since update" : "Sampling"}
+          </div>
+        </Lift>
+      ))}
+      <Note delay={60} style={pos(125, 913)}>
+        The reading changes locally. The dashboard never receives it.
+      </Note>
+    </AbsoluteFill>
+  );
+}
+function Route() {
+  const f = useCurrentFrame();
+  return (
+    <AbsoluteFill style={{ padding: "118px 125px" }}>
+      <Kicker color={lime}>02 / Simulated delivery path</Kicker>
+      <Head style={{ marginTop: 38, fontSize: 95 }}>
+        A single word breaks the link.
+      </Head>
+      <svg width="1920" height="600" style={pos(0, 344)}>
+        <path
+          d="M265 270H1650"
+          stroke="#395062"
+          strokeWidth="7"
+          strokeDasharray="18 18"
+        />
+        {[0, 1, 2].map((i) => (
+          <circle
+            key={i}
+            cx={300 + ((f * 8 + 205 * i) % 610)}
+            cy="270"
+            r="15"
+            fill={lime}
+          />
+        ))}
+        <circle cx="960" cy="270" r="51" fill={orange} />
+        <path
+          d="M938 248l44 44m0 -44l-44 44"
+          stroke="#071825"
+          strokeWidth="11"
+        />
+      </svg>
+      {["Publisher", "Subscriber"].map((v, i) => (
+        <Lift
+          key={v}
+          delay={12 + i * 9}
+          style={{ ...pos(i ? 1130 : 130, 419), fontSize: 62 }}
+        >
+          {v}
+          <div
+            style={{
+              marginTop: 54,
+              width: 665,
+              background: "#142f41",
+              border: "2px solid " + (i ? orange : lime),
+              font: "37px monospace",
+              letterSpacing: 0,
+              padding: "35px 23px",
+              borderRadius: 18,
+            }}
+          >
+            stations/01/turbidity
+            {i ? <b style={{ color: orange }}>-old</b> : null}
+          </div>
+        </Lift>
+      ))}
+      <Note delay={52} style={pos(125, 859)}>
+        FieldFix spots the outdated subscription topic.
+      </Note>
+    </AbsoluteFill>
+  );
+}
+function Repair() {
+  const f = useCurrentFrame(),
+    done = f >= 79;
+  return (
+    <AbsoluteFill
+      style={{
+        background: "#d9f9eb",
+        color: "#0b2733",
+        padding: "122px 129px",
+      }}
+    >
+      <Kicker color="#146447">03 / Technician approval</Kicker>
+      <Head style={{ marginTop: 39 }}>Review the exact change.</Head>
+      <Lift
+        delay={14}
+        style={{
+          font: "64px monospace",
+          letterSpacing: -2,
+          marginTop: 95,
+          lineHeight: 1.8,
+        }}
+      >
+        <div
+          style={{
+            color: "#96452e",
+            textDecoration: done ? "line-through" : "none",
+          }}
+        >
+          − stations/01/turbidity-old
+        </div>
+        <div style={{ color: "#056e46" }}>+ stations/01/turbidity</div>
+      </Lift>
+      <div
+        style={{
+          ...pos(130, 762),
+          background: done ? "#086746" : "#071825",
+          color: "white",
+          fontSize: 48,
+          letterSpacing: -1,
+          padding: "30px 52px",
+          borderRadius: 80,
+          scale: String(1 - 0.07 * Math.exp(-(((f - 77) / 4) ** 2))),
+        }}
+      >
+        {done ? "Change approved ✓" : "Approve repair"}
+      </div>
+      <div
+        style={{
+          ...pos(
+            472 + (1 - ease(f, 32, 76)) * 680,
+            835 - (1 - ease(f, 32, 76)) * 190,
+          ),
+          fontSize: 65,
+          opacity: 1 - ease(f, 85, 95),
+        }}
+      >
+        ➤
+      </div>
+    </AbsoluteFill>
+  );
+}
+function Verify() {
+  const f = useCurrentFrame();
+  return (
+    <AbsoluteFill style={{ padding: "124px 125px" }}>
+      <Kicker color={lime}>04 / Simulated station</Kicker>
+      <Head style={{ marginTop: 42, fontSize: 93 }}>
+        Wait for fresh readings.
+      </Head>
+      <Lift
+        style={{
+          ...pos(127, 364),
+          width: 1050,
+          height: 592,
+          overflow: "hidden",
+          borderRadius: 24,
+        }}
+      >
+        <Picture file="fieldfix-desktop.png" style={{ width: "100%" }} />
+      </Lift>
+      <div style={pos(1280, 400)}>
+        {[1, 2, 3].map((i) => (
+          <Lift
+            key={i}
+            delay={i * 23}
+            style={{ fontSize: 51, marginBottom: 40, letterSpacing: -1 }}
+          >
+            <span style={{ color: lime }}>✓</span> Sample {i} received
+          </Lift>
+        ))}
+        <div
+          style={{
+            marginTop: 60,
+            color: lime,
+            fontSize: 57,
+            opacity: ease(f, 90, 105),
+          }}
+        >
+          Recovery verified
         </div>
       </div>
-    </Fade>
+    </AbsoluteFill>
   );
 }
-
-function PhoneScene() {
-  return (
-    <Fade dur={5 * FPS} style={{ background: `radial-gradient(ellipse at 78% 55%, ${A}24, ${BG} 66%)` }}>
-      <div style={{ position: "absolute", left: 100, top: 0, bottom: 0, width: 760, display: "flex", flexDirection: "column", justifyContent: "center" }}>
-        <Eyebrow color={A}>Cross-platform, field-ready</Eyebrow>
-        <div style={{ fontSize: 88, fontWeight: 700, lineHeight: 1.05, marginTop: 26 }}>Prove the<br /><span style={{ color: A }}>repair worked.</span></div>
-        <div style={{ marginTop: 36 }}><Chips color={A} /></div>
-        <div style={{ marginTop: 46 }}><Notice title="FieldFix · Station 01" body="Recovery verified. Fresh readings are arriving." color={A2} delay={34} /></div>
-      </div>
-      <div style={{ position: "absolute", right: 440, top: 235, width: 320, borderRadius: 22, overflow: "hidden", border: "5px solid #3c4c5e", boxShadow: "0 24px 80px #000b" }}>
-        <Img src={staticFile("promo/fieldfix-tablet.png")} style={{ width: "100%", height: 430, objectFit: "cover", objectPosition: "top", display: "block" }} />
-      </div>
-      <div style={{ position: "absolute", right: 130, top: 105 }}><Phone img="promo/fieldfix-mobile.png" /></div>
-    </Fade>
-  );
-}
-
-function Features() {
-  return (
-    <Fade dur={4 * FPS} style={{ background: BG, padding: "70px 88px" }}>
-      <Eyebrow color={A}>Built for the field</Eyebrow>
-      <div style={{ display: "flex", gap: 42, marginTop: 42 }}>
-        <div style={{ flex: 1, display: "flex", flexDirection: "column", gap: 22 }}>
-          {[["Investigations", "Open a case per station"], ["Simulator", "Rehearse failures safely"], ["Guide", "A clear path to recovery"]].map(([t, b], i) => (
-            <Rise key={t} delay={i * 15}>
-              <div style={{ padding: "29px 34px", borderRadius: 23, background: "#ffffff0f", border: "1px solid #ffffff22" }}>
-                <div style={{ fontSize: 38, fontWeight: 700 }}><span style={{ color: A, marginRight: 15 }}>{String(i + 1).padStart(2, "0")}</span>{t}</div>
-                <div style={{ fontSize: 28, color: "#c8e4f2", marginTop: 7 }}>{b}</div>
-              </div>
-            </Rise>
-          ))}
-        </div>
-        <div style={{ width: 740 }}><Browser src="promo/fieldfix-desktop.png" height={430} /></div>
-      </div>
-    </Fade>
-  );
-}
-
 export function FieldFixFilm() {
   return (
-    <FilmShell bg={BG}>
-      <Sequence durationInFrames={4 * FPS}><Hook /></Sequence>
-      <Sequence from={4 * FPS} durationInFrames={3 * FPS}><Brand /></Sequence>
-      <Sequence from={7 * FPS} durationInFrames={5 * FPS}><Desktop /></Sequence>
-      <Sequence from={12 * FPS} durationInFrames={5 * FPS}><Diagnosis /></Sequence>
-      <Sequence from={17 * FPS} durationInFrames={5 * FPS}><PhoneScene /></Sequence>
-      <Sequence from={22 * FPS} durationInFrames={4 * FPS}><Features /></Sequence>
-      <Sequence from={26 * FPS} durationInFrames={4 * FPS}><EndCard brand="FieldFix" tagline="Evidence before action. Verified recovery after repair." color={A} color2={A2} bg={BG} /></Sequence>
-      <AudioTrack music="audio/music2-fieldfix.wav" cuts={[4 * FPS, 7 * FPS, 12 * FPS, 17 * FPS, 22 * FPS, 26 * FPS]} />
-    </FilmShell>
+    <Film score="F" color={lime} background="#071825">
+      <Sequence name="Frozen dashboard" durationInFrames={120}>
+        <Trace />
+      </Sequence>
+      <Sequence name="Compare samples" from={120} durationInFrames={180}>
+        <Evidence />
+      </Sequence>
+      <Sequence name="Trace the mismatch" from={300} durationInFrames={180}>
+        <Route />
+      </Sequence>
+      <Sequence name="Approve the repair" from={480} durationInFrames={150}>
+        <Repair />
+      </Sequence>
+      <Sequence name="Three fresh samples" from={630} durationInFrames={150}>
+        <Verify />
+      </Sequence>
+      <Sequence name="Signal restored" from={780} durationInFrames={120}>
+        <Trace fixed />
+      </Sequence>
+    </Film>
   );
 }
-
 export const FieldFixComposition = () => (
-  <Composition id="FieldFix" component={FieldFixFilm} durationInFrames={DUR} fps={FPS} width={1920} height={1080} />
+  <Composition
+    id="FieldFix"
+    component={FieldFixFilm}
+    durationInFrames={900}
+    fps={30}
+    width={1920}
+    height={1080}
+  />
 );
