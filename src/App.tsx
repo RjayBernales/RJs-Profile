@@ -1,3 +1,4 @@
+import CertificateCarousel from './components/CertificateCarousel'
 import Backdrop from './components/Backdrop'
 import { useState } from 'react'
 import { ArrowUp } from 'lucide-react'
@@ -21,6 +22,7 @@ export default function App() {
       <main className="wrap">
         <HeroSection />
         <ProjectsSection show={setSelected} active={!selected} />
+        <CertificateCarousel />
         <AchievementsSection />
         <AboutSection />
         <SkillsSection show={setSelected} />

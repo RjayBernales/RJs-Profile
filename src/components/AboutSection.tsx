@@ -1,3 +1,4 @@
+import cvUrl from '../assets/CV.pdf'
 import {
   Download,
   Trophy,
@@ -10,12 +11,6 @@ import { achievements, projects, type Project } from '../lib/content'
 
 const hackathons = achievements.filter((a) => a.id.startsWith('hackathon-'))
 const lpmas = projects.find((project) => project.id === 'lpmas')
-const cv = import.meta.glob('../assets/CV.pdf', {
-  query: '?url',
-  import: 'default',
-  eager: true,
-}) as Record<string, string>
-
 const education = [
   [
     '2023 – Present',
@@ -106,11 +101,9 @@ export default function AboutSection() {
             greenhouses to keeping a daily record of fish feeding and water
             quality. Outside of coding, I enjoy music, gaming and reading.
           </p>
-          {cv['../assets/CV.pdf'] && (
-            <a href={cv['../assets/CV.pdf']} download="RJ-Bernales-CV.pdf">
-              Download CV <Download />
-            </a>
-          )}
+          <a className="outline" href={cvUrl} download="RJ-Bernales-CV.pdf">
+            Download CV <Download />
+          </a>
         </div>
         <div id="education" className="profile-grid timeline">
           {education.map(([years, school, level, place]) => (

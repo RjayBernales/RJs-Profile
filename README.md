@@ -22,7 +22,7 @@ The first achievement is highlighted in Achievements. Finalist entries with IDs 
 {"id":"example","title":"Credential","issuer":"Issuer","issued":"2026-01","expires":"","url":"https://example.org/verify"}
 ```
 
-The CV link appears when src/assets/CV.pdf exists. Verify it is suitable for publication first.
+The hero and About section download the same reviewed PDF from `src/assets/CV.pdf`. Keep the original ODG and certificate files outside the public directory. The certificate carousel uses the WebP images in `public/certificates/` and the accessible image descriptions in `src/components/CertificateCarousel.tsx`.
 
 ## Media
 
